@@ -1,14 +1,19 @@
 name: CSQAQ Collect
+run-name: "CSQAQ Collect [${{ inputs.trace_id || github.run_id }}]"
+
+concurrency:
+  group: collect-${{ github.repository }}
+  cancel-in-progress: false
 
 on:
   workflow_dispatch:
     inputs:
       text:
-        description: 'item 饰品名称（兼容模式）'
+        description: '单 item 饰品名称（兼容模式）'
         required: false
         default: ''
       goods_id:
-        description: 'item 饰品ID'
+        description: '单 item 饰品ID'
         required: false
         default: ''
       items_json:
@@ -19,6 +24,10 @@ on:
         description: 'Token索引'
         required: true
         default: '0'
+      trace_id:
+        description: '唯一追踪ID'
+        required: false
+        default: ''
 
 jobs:
   collect:
